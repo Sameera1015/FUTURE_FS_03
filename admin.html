@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxia Admin | Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body { background: #f8fafc; }
+        .admin-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+        .admin-sidebar {
+            background: #1e293b;
+            color: white;
+            padding: 2rem 1rem;
+        }
+        .admin-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .admin-logo span { color: var(--primary-color); }
+        .admin-menu {
+            list-style: none;
+            padding: 0;
+        }
+        .admin-menu li {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .admin-menu li:hover, .admin-menu li.active {
+            background: var(--primary-color);
+        }
+        .admin-content {
+            padding: 2rem;
+        }
+        .admin-section { display: none; }
+        .admin-section.active { display: block; }
+        
+        /* Metrics */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .metric-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        .metric-card h3 { color: #64748b; font-size: 1rem; margin-bottom: 0.5rem; }
+        .metric-card .value { font-size: 2rem; font-weight: 700; color: #1e293b; }
+
+        /* Tables */
+        .admin-table-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #f1f5f9; }
+        th { background: #f8fafc; font-weight: 600; color: #475569; }
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+        .status-select { padding: 0.4rem; border-radius: 4px; border: 1px solid #cbd5e1; }
+    </style>
+</head>
+<body>
+    
+    <!-- Login Modal (Overlays everything if not logged in as admin) -->
+    <div id="admin-login-modal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.9); display:flex; justify-content:center; align-items:center; z-index:9999;">
+        <div style="background:white; padding:3rem; border-radius:8px; width:400px; text-align:center;">
+            <h2>Admin Login</h2>
+            <p style="color:gray; margin-bottom:2rem;">Enter credentials to access dashboard</p>
+            <form id="admin-login-form">
+                <input type="password" id="admin-password" placeholder="Enter Admin Password" style="width:100%; padding:0.8rem; margin-bottom:1rem; border:1px solid #ccc; border-radius:4px;" required>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Login</button>
+            </form>
+            <p style="margin-top:1rem; font-size:0.8rem; color:gray;">(Hint: password is "admin123")</p>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <div class="admin-layout" id="admin-dashboard-container" style="display:none;">
+        
+        <aside class="admin-sidebar">
+            <div class="admin-logo"><span>Galaxia</span> Admin</div>
+            <ul class="admin-menu">
+                <li class="active" data-target="dashboard-section">Dashboard</li>
+                <li data-target="products-section">Products</li>
+                <li data-target="orders-section">Orders</li>
+                <li data-target="users-section">Users</li>
+            </ul>
+            <div style="margin-top: 2rem; display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="index.html" class="btn" style="text-align:center; text-decoration:none; background:#475569; color:white; padding:0.6rem; border-radius:4px;">Back to Store</a>
+                <button id="admin-logout-btn" class="btn" style="background:#ef4444; color:white; border:none; padding:0.6rem; border-radius:4px; cursor:pointer;">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-content">
+            
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="admin-section active">
+                <h2>Overview</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Total Revenue</h3>
+                        <div class="value" id="metric-revenue">₹0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Orders</h3>
+                        <div class="value" id="metric-orders">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Registered Users</h3>
+                        <div class="value" id="metric-users">0</div>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Total Products</h3>
+                        <div class="value" id="metric-products">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products-section" class="admin-section">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem;">
+                    <h2>Manage Products</h2>
+                    <button class="btn btn-primary btn-sm" id="open-add-product-modal">+ Add Product</button>
+                </div>
+                <div class="admin-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-products-table">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders-section" class="admin-section">
+                <h2>Manage Orders</h2>
+                <div class="admin-table-container" style="margin-top:1.5rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>User ID</th>
+                                <th>Amount</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-orders-table">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users-section" class="admin-section">
+                <h2>Registered Users</h2>
+                <div class="admin-table-container" style="margin-top:1.5rem;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-table">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); display:none; justify-content:center; align-items:center; z-index:9999;">
+        <div style="background:white; padding:2rem; border-radius:8px; width:500px; max-height:90vh; overflow-y:auto;">
+            <h2 id="product-modal-title">Add New Product</h2>
+            <form id="product-form" style="margin-top:1.5rem;">
+                <input type="hidden" id="prod-id">
+                <div style="margin-bottom:1rem;">
+                    <label>Product Name</label>
+                    <input type="text" id="prod-name" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label>Category (Exact plural name, e.g., 'Sarees', 'Dresses')</label>
+                    <input type="text" id="prod-category" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label>Category Tag (e.g., 'saree', 'dress')</label>
+                    <input type="text" id="prod-tag" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label>Price (Numeric)</label>
+                    <input type="number" id="prod-price" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+                <div style="margin-bottom:1rem;">
+                    <label>Image URL</label>
+                    <input type="url" id="prod-image" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px;">
+                </div>
+                <div style="margin-bottom:1.5rem;">
+                    <label>Description</label>
+                    <textarea id="prod-desc" required style="width:100%; padding:0.6rem; border:1px solid #ccc; border-radius:4px; height:80px;"></textarea>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:1rem;">
+                    <button type="button" id="close-product-modal" style="padding:0.6rem 1.2rem; border:1px solid #ccc; background:white; cursor:pointer; border-radius:4px;">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="padding:0.6rem 1.2rem;">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

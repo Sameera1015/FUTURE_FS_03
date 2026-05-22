@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxia Fashion | Indian Ethnic E-Commerce</title>
+    <!-- Meta Description for SEO -->
+    <meta name="description" content="Shop the latest Indian traditional wear, sarees, kurtis, and lehengas at Galaxia Fashion.">
+    
+    <!-- Google Fonts: Poppins for clean e-commerce UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Myntra Style Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="#home" class="logo" id="nav-logo">
+                <span>Galaxia</span> Fashion
+            </a>
+            
+            <nav class="nav-links" id="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#collection" class="nav-link active">Collection</a>
+                <a href="#services" class="nav-link">Services</a>
+            </nav>
+
+            <div class="nav-search">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-input" placeholder="Search for Sarees, Kurtis, Lehengas...">
+            </div>
+
+            <div class="nav-actions">
+                <!-- User Profile / Login -->
+                <a href="auth.html" class="nav-icon-btn" id="user-profile-btn" aria-label="User Account">
+                    <svg class="user-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span id="nav-user-text">Login</span>
+                </a>
+                
+                <!-- Wishlist Toggle Button -->
+                <button class="nav-icon-btn" id="wishlist-toggle" aria-label="Open Wishlist">
+                    <svg class="heart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span>Wishlist</span>
+                    <span class="badge" id="wishlist-badge">0</span>
+                </button>
+                
+                <!-- Cart Button -->
+                <button class="nav-icon-btn" id="cart-toggle" aria-label="Open Cart">
+                    <svg class="cart-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span>Cart</span>
+                    <span class="badge" id="cart-badge">0</span>
+                </button>
+
+                <!-- Mobile Menu Hamburger -->
+                <button class="hamburger" id="hamburger-menu" aria-label="Toggle Menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Slide-out Wishlist Drawer -->
+    <div class="wishlist-drawer" id="wishlist-drawer">
+        <div class="drawer-header">
+            <h3>My Wishlist (<span id="wishlist-drawer-count">0</span>)</h3>
+            <button class="close-drawer" id="close-wishlist" aria-label="Close Wishlist">&times;</button>
+        </div>
+        <div class="drawer-content" id="wishlist-drawer-items">
+            <!-- Dynamically populated -->
+        </div>
+        <div class="drawer-footer">
+            <button class="btn btn-primary btn-block">
+                <span>View Full Wishlist</span>
+            </button>
+        </div>
+    </div>
+    <div class="modal-overlay" id="drawer-overlay"></div>
+
+    <main>
+        <!-- 1. Meesho Style Hero Section -->
+        <section id="home" class="hero">
+            <div class="container text-center">
+                <span class="hero-promo">Free Delivery above ₹499 🚚</span>
+                <h1 class="hero-title">Discover India's Finest <br><span class="accent-text">Traditional & Modern</span> Wear</h1>
+                <p class="hero-subtitle">Shop high-quality sarees, comfortable kurtis, and stunning designer gowns at unbeatable prices.</p>
+                <a href="#collection" class="btn btn-primary">Shop Now</a>
+            </div>
+        </section>
+
+        <!-- 2. Flipkart Style Collection Section with Sidebar -->
+        <section id="collection" class="collection section-padding">
+            <div class="container">
+                <div class="collection-layout">
+                    
+                    <!-- Left Sidebar Filters -->
+                    <aside class="filters-sidebar">
+                        <div class="filter-section">
+                            <h3 class="filter-title">Categories</h3>
+                            <div class="filter-list" id="category-filters">
+                                <label class="filter-label active" data-category="all">
+                                    <input type="radio" name="cat" checked> All Products
+                                </label>
+                                <label class="filter-label" data-category="saree">
+                                    <input type="radio" name="cat"> Sarees
+                                </label>
+                                <label class="filter-label" data-category="kurti-set">
+                                    <input type="radio" name="cat"> Kurti Sets
+                                </label>
+                                <label class="filter-label" data-category="dress">
+                                    <input type="radio" name="cat"> Dresses
+                                </label>
+                                <label class="filter-label" data-category="gown">
+                                    <input type="radio" name="cat"> Gowns
+                                </label>
+                                <label class="filter-label" data-category="lehenga">
+                                    <input type="radio" name="cat"> Lehengas
+                                </label>
+                                <label class="filter-label" data-category="tops">
+                                    <input type="radio" name="cat"> Tops
+                                </label>
+                                <label class="filter-label" data-category="plazo-set">
+                                    <input type="radio" name="cat"> Plazo Sets
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="filter-section">
+                            <h3 class="filter-title">Price Range</h3>
+                            <div class="filter-list" id="price-filters">
+                                <label class="filter-label active" data-price="all">
+                                    <input type="radio" name="price" checked> Any Price
+                                </label>
+                                <label class="filter-label" data-price="under-300">
+                                    <input type="radio" name="price"> Under ₹300
+                                </label>
+                                <label class="filter-label" data-price="300-500">
+                                    <input type="radio" name="price"> ₹300 - ₹500
+                                </label>
+                                <label class="filter-label" data-price="500-999">
+                                    <input type="radio" name="price"> ₹500 - ₹999
+                                </label>
+                                <label class="filter-label" data-price="999-1499">
+                                    <input type="radio" name="price"> ₹999 - ₹1,499
+                                </label>
+                                <label class="filter-label" data-price="above-1500">
+                                    <input type="radio" name="price"> Above ₹1,500
+                                </label>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Main Products Area -->
+                    <div class="products-area">
+                        <div class="products-header">
+                            <span class="products-count" style="display:none;"><span id="active-count">18</span></span>
+                            
+                            <select id="sort-by" class="sort-select">
+                                <option value="newest">Sort by: Newest First</option>
+                                <option value="low-high">Price: Low to High</option>
+                                <option value="high-low">Price: High to Low</option>
+                            </select>
+                        </div>
+
+                        <!-- Product Grid Container -->
+                        <div class="product-grid" id="product-grid">
+                            <!-- Loaded dynamically via app.js -->
+                        </div>
+
+                        <!-- No Results Overlay -->
+                        <div class="no-results-msg" id="no-results-msg" style="display: none;">
+                            <span class="no-results-icon">🛒</span>
+                            <h3>No products found</h3>
+                            <p>Try adjusting your category or price filters to see more results.</p>
+                            <button class="btn btn-primary" id="reset-filters-btn">Clear All Filters</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Services Section -->
+        <section id="services" class="services section-padding">
+            <div class="container">
+                <h2 class="section-title">Why Shop With Us</h2>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="2" ry="2"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+                        </div>
+                        <h3 class="service-card-title">Free Delivery</h3>
+                        <p class="service-card-desc">On all orders above ₹499 across India.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        </div>
+                        <h3 class="service-card-title">Easy Returns</h3>
+                        <p class="service-card-desc">7-day hassle-free return policy.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3 class="service-card-title">Secure Payments</h3>
+                        <p class="service-card-desc">100% secure UPI and card payments.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon-box">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9h20M12 3v18"></path></svg>
+                        </div>
+                        <h3 class="service-card-title">Best Quality</h3>
+                        <p class="service-card-desc">Verified sellers and premium fabrics.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Quick View Modal (Simplified) -->
+    <div class="modal" id="quickview-modal">
+        <button class="close-modal" id="close-quickview">&times;</button>
+        <div class="modal-grid">
+            <img src="" alt="" class="modal-img" id="modal-product-img">
+            <div class="modal-details">
+                <span class="category-tag" id="modal-product-category" style="position:relative; display:inline-block; margin-bottom:10px; top:0; left:0;">Category</span>
+                <h2 id="modal-product-title" style="margin-bottom:10px;">Product Name</h2>
+                <div class="product-rating" style="margin-bottom:15px;">
+                    <span class="stars">★★★★★</span>
+                    <span>(4.8)</span>
+                </div>
+                <p id="modal-product-price" class="product-price" style="font-size:1.5rem;">₹0</p>
+                <p id="modal-product-desc" style="color:#555; margin-bottom:20px;">Description goes here.</p>
+                <button class="btn btn-primary btn-block" id="modal-add-cart" style="margin-bottom:10px;">Add to Cart</button>
+                <button class="btn btn-outline btn-block" id="modal-add-wishlist">Add to Wishlist ❤️</button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modal-overlay"></div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkout-modal">
+        <button class="close-modal" id="close-checkout">&times;</button>
+        <div style="padding: 20px;">
+            <h2 style="margin-bottom:20px;">Confirm Order & Payment</h2>
+            <div id="checkout-items" style="margin-bottom:20px; border-bottom:1px solid #eee; padding-bottom:10px; max-height:200px; overflow-y:auto;"></div>
+            <h3 style="margin-bottom:15px; color:var(--price-green);">Total: <span id="checkout-total">₹0</span></h3>
+            
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:600; font-size:0.9rem;">Full Name</label>
+                    <input type="text" id="checkout-name" class="form-control" required placeholder="Enter your full name">
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:600; font-size:0.9rem;">Delivery Address</label>
+                    <textarea id="checkout-address" class="form-control" required placeholder="Enter complete address with PIN code" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="display:block; margin-bottom:5px; font-weight:600; font-size:0.9rem;">Payment Method</label>
+                    <select id="checkout-payment" class="form-control" required>
+                        <option value="upi">UPI / Google Pay</option>
+                        <option value="card">Credit / Debit Card</option>
+                        <option value="cod">Cash on Delivery</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Confirm & Pay</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <span class="footer-logo">Galaxia Fashion</span>
+                    <p>India's leading destination for quality ethnic wear, delivering happiness to millions.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="#">Sarees</a></li>
+                        <li><a href="#">Kurtis</a></li>
+                        <li><a href="#">Lehengas</a></li>
+                        <li><a href="#">Gowns</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Help</h4>
+                    <ul>
+                        <li><a href="#">Track Order</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Shipping Info</a></li>
+                        <li><a href="admin.html" style="color:var(--primary-color); font-weight:bold;">Admin Login</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>123 Fashion Hub, India</p>
+                    <p>support@galaxia.in</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Galaxia Fashion. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxia Fashion | Authentication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="auth-page">
+    
+    <!-- Navbar (Simplified) -->
+    <header class="navbar" id="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo" id="nav-logo">
+                <span>Galaxia</span> Fashion
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="nav-link">Back to Store</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        
+        <!-- Login Form -->
+        <div class="auth-card" id="login-card">
+            <h2 class="auth-title">Welcome Back</h2>
+            <p class="auth-subtitle">Log in to your account to continue</p>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input type="email" id="login-email" required placeholder="Enter your email">
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="Enter your password">
+                </div>
+                <div class="auth-options">
+                    <a href="#" id="show-forgot" class="auth-link">Forgot Password?</a>
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">Login</button>
+            </form>
+            <p class="auth-switch">Don't have an account? <a href="#" id="show-signup" class="auth-link">Sign Up</a></p>
+            <p class="auth-switch" style="margin-top: 10px;"><a href="admin.html" class="auth-link" style="color:var(--primary-color);">Admin Dashboard Login</a></p>
+        </div>
+
+        <!-- Signup Form -->
+        <div class="auth-card" id="signup-card" style="display: none;">
+            <h2 class="auth-title">Create Account</h2>
+            <p class="auth-subtitle">Join Galaxia Fashion today</p>
+            <form id="signup-form">
+                <div class="form-group">
+                    <label for="signup-name">Full Name</label>
+                    <input type="text" id="signup-name" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label for="signup-email">Email Address</label>
+                    <input type="email" id="signup-email" required placeholder="john@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="signup-phone">Phone Number</label>
+                    <input type="tel" id="signup-phone" required placeholder="1234567890">
+                </div>
+                <div class="form-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" required placeholder="Create a strong password">
+                </div>
+                <div class="form-group">
+                    <label for="signup-confirm">Confirm Password</label>
+                    <input type="password" id="signup-confirm" required placeholder="Repeat your password">
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">Create Account</button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="#" id="show-login" class="auth-link">Login</a></p>
+        </div>
+
+        <!-- Forgot Password Form -->
+        <div class="auth-card" id="forgot-card" style="display: none;">
+            <h2 class="auth-title">Reset Password</h2>
+            <p class="auth-subtitle">Enter your email to receive a reset link</p>
+            <form id="forgot-form">
+                <div class="form-group">
+                    <label for="forgot-email">Email Address</label>
+                    <input type="email" id="forgot-email" required placeholder="Enter your email">
+                </div>
+                <button type="submit" class="btn btn-primary auth-btn">Send Reset Link</button>
+            </form>
+            <p class="auth-switch">Back to <a href="#" id="show-login-from-forgot" class="auth-link">Login</a></p>
+        </div>
+
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

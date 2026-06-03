@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const defaultProducts = {
         1: { id: 1, name: "Cotton Dresses", category: "Dresses", categoryTag: "dress", price: "₹499", priceRaw: 499, rating: "4.5", image: "https://i.etsystatic.com/38875476/r/il/4a9496/5797971709/il_1080xN.5797971709_58t7.jpg", desc: "Comfortable and elegant cotton dress for daily wear." },
-        2: { id: 2, name: "Lehengas", category: "Lehengas", categoryTag: "lehenga", price: "₹1,999", priceRaw: 1999, rating: "4.8", image: "https://lotuslehengacholi.com/wp-content/uploads/2024/04/simple-lehenga-choli-for-women-embroidery-work-3.jpg", desc: "Beautiful embroidery work lehenga choli." },
+        2: { id: 2, name: "Lehengas", category: "Lehengas", categoryTag: "lehenga", price: "₹1,999", priceRaw: 1999, rating: "4.8", image: "images/lehenga.png", desc: "Beautiful embroidery work lehenga choli." },
         3: { id: 3, name: "Kurti Sets", category: "Kurti Sets", categoryTag: "kurti-set", price: "₹799", priceRaw: 799, rating: "4.6", image: "https://i.etsystatic.com/28638677/r/il/34354e/2973865700/il_1588xN.2973865700_eidj.jpg", desc: "Premium quality kurti set with exquisite detailing." },
         4: { id: 4, name: "Silk Sarees", category: "Sarees", categoryTag: "saree", price: "₹1,499", priceRaw: 1499, rating: "4.9", image: "https://tse4.mm.bing.net/th/id/OIP.ytN0kPhEyrGdRrdVmQTtGAHaKt?pid=Api&P=0&h=180", desc: "Elegant silk saree perfect for weddings and festive occasions." },
         5: { id: 5, name: "Cotton Sarees", category: "Sarees", categoryTag: "saree", price: "₹599", priceRaw: 599, rating: "4.3", image: "https://tse2.mm.bing.net/th/id/OIP.CpsJVqfoBYsgYxM6RLSvGwHaLH?pid=Api&P=0&h=180", desc: "Lightweight breathable cotton saree for summer." },

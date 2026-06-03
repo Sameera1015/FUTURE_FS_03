@@ -969,6 +969,27 @@ h1, h2, h3, h4, h5, h6 {
         display: none; /* Hide on small screens for simplicity */
     }
 
+    .hamburger {
+        display: flex;
+    }
+    
+    .nav-links {
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-white);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        box-shadow: var(--shadow-sm);
+        display: none; /* hidden by default on mobile */
+    }
+    
+    .nav-links.active {
+        display: flex;
+    }
+
     .product-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -1004,6 +1025,18 @@ h1, h2, h3, h4, h5, h6 {
         width: 100%;
         right: -100%;
     }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .section-padding {
+        padding: 40px 0;
+    }
+
+    .auth-card {
+        padding: 1.5rem;
+    }
 }
 
 @media (max-width: 480px) {
@@ -1012,11 +1045,23 @@ h1, h2, h3, h4, h5, h6 {
     }
     
     .hero-title {
-        font-size: 2rem;
+        font-size: 1.8rem;
     }
     
     .services-grid, .testimonials-grid, .footer-grid {
         grid-template-columns: 1fr;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 1.2rem;
+    }
+
+    .btn {
+        padding: 10px 16px;
     }
 }
 
